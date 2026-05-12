@@ -1,0 +1,49 @@
+.displayNone {
+  display: none;
+}
+
+.displayBlock {
+  display: block;
+}
+
+.gameOptionTable,
+.gameOptionTable table,
+.gameOptionTable tr,
+.gameOptionTable th, 
+.gameOptionTable td {
+  border: none;
+  border-collapse: collapse;
+  text-align: center;
+  background-color: unset;
+}
+
+input, select, button {
+  text-align: center;
+  border: 2px solid black;
+}
+
+.bgColorRed {
+  background-color: firebrick;
+}
+
+.borderColorRed {
+  border-color: firebrick;
+}
+
+.borderColorGreen {
+  border-color: green;
+}
+
+.textAlignCenter {
+  text-align: center;
+}
+
+.cardWidth {
+  vertical-align: center;
+  width: 75px;
+  height: 75px;
+}
+
+.pading1PerAll {
+  padding: 5%;
+}

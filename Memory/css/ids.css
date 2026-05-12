@@ -1,0 +1,36 @@
+#divBody {
+  vertical-align: middle;
+}
+
+#options {
+  display: block;
+  width: max-content;
+  margin: 0% 1% 0% 1%;
+}
+
+#divBody {
+  display: inline-flex;
+  width: -moz-available;
+  width: -webkit-fill-available;
+}
+
+#gameBody {
+  width: max-content;
+}
+
+#cards {
+  padding: 0%;
+  background-color: darkgreen;
+  width: min-content;
+}
+
+#endgameDiv {
+  text-align: center;
+  position: fixed;
+  left: 50%;
+  transform: translate(-50%, 0);
+  margin-top: 25%;
+  background-color: rgba(128, 128, 128, 0.75);
+  border: 2px solid black;
+  outline: calc(999999px) solid rgba(0, 0, 0, 0.75);
+}

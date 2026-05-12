@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="imgs/brain.png">    
+    <title>Memory game</title>
+    <link rel="stylesheet" href="css/memory.css">
+    <link rel="stylesheet" href="css/classes.css">
+    <link rel="stylesheet" href="css/ids.css">
+    <script src="js/valuesAndTable.js"></script>
+    <script src="js/cards.js"></script>
+    <script src="js/movements.js"></script>
+    <script src="js/functions.js"></script>
+  </head>
+  <body>
+    <div id="endgameDiv" class="displayNone"></div>
+
+    <div id="header">
+      <hr>
+      <h1>Memory game</h1>
+      <hr>
+    </div>
+    <div id="divBody">
+
+      <div id="options">
+        <hr>
+        <h2>Game options</h2>
+        <hr>
+        <h3>Width:</h3><input type="number" id="width" value="2" min="2" max="17">  <!--(60; 25)   (17; 13)-->
+        <br>
+        <h3>Height:</h3><input type="number" id="height" value="2" min="2" max="13">
+        <br>
+        <hr>
+        <table class="gameOptionTable displayNone">  <!--here-->
+          <tr>
+            <th><h3>Difficulty</h3></th>
+            <th><h3>Bad card</h3></th>
+          </tr>
+          <tr>
+            <td>
+              <select id="difficulty">
+                <option value="1">Easy</option>
+                <option value="2" selected>Medium</option>
+                <option value="3">Hard</option>
+                <option value="4">Extreme</option>
+              </select>
+            </td>
+            <td>
+              <select id="hardcore">
+                <option value="false" selected>Inactive</option>
+                <option value="true">Active</option>
+              </select>
+            </td>
+          </tr>
+        </table>
+        <hr>
+        <button id="play" onclick="getAllValues()"><h3 id="buttonText">Play</h3></button>
+        <hr>
+      </div>
+
+      <div id="gameBody" class="displayNone">
+        <hr>
+        <h2 id="movementCounter">Your movements: <span id="playerMovement">0</span></h2>
+        <hr>
+        <div id="cards"></div>
+        <hr>
+      </div>
+    </div>
+  </body>
+</html>
+
+<!--DISPLAYNONE CLASS ADDED TO OPTION TABLE ELEMENT, REMOVE IT LATER...-->

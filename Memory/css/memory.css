@@ -1,0 +1,61 @@
+html {
+  color: white;
+  background-color: gray;
+  background-image: url("../imgs/background.gif");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;  
+  height: 100%;
+  font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  -webkit-text-stroke: 1px black;
+}
+
+body {
+  line-height: normal;
+}
+
+h1 {
+  font-size: 300%;
+  text-align: center;
+}
+
+h2 {
+  font-size: 225%;
+}
+
+h3, input, select {
+  font-size: 150%;
+  display: inline-block;
+}
+
+div, tr, th, td {
+  background-color: rgba(128, 128, 128, 0.75);
+  border: 1px solid white;
+  padding: 1%;
+}
+
+input, button {
+  margin-left: 10%;
+  text-align: center;
+  padding-left: 2%;
+}
+
+button {
+  margin-left: 0%;
+  padding-left: 10%;
+  padding-right: 10%;
+}
+
+table {
+  width: min-content;
+}
+
+th {
+  text-align: justify;
+  padding: 0%;
+}
+
+td {
+  padding: 0%;
+  border-radius: 5px;
+}
