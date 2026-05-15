@@ -1,6 +1,8 @@
+var allCards = [];
+var revealedCards = [];
 var selected = [];
 
-function cardRandomizer(maxCardNum, difficulty) {
+function cardRandomizer(maxCardNum) {
   let randomizedCards = [];
   let index = 0;
   let odd = maxCardNum % 2 == 1;
@@ -18,10 +20,10 @@ function cardRandomizer(maxCardNum, difficulty) {
     index = maxCardNum*Math.random();
     randomizedCards.push(index);
   }
-  return createFullRandomizedCards(randomizedCards, difficulty, odd);
+  return createFullRandomizedCards(randomizedCards, odd);
 }
 
-function createFullRandomizedCards(randomizedCards, difficulty, odd) {
+function createFullRandomizedCards(randomizedCards, odd) {
   let finalPack = [];
   let packs = [randomizedCards, randomizedCards];
   length = 2*randomizedCards.length;
@@ -50,7 +52,7 @@ function createFullRandomizedCards(randomizedCards, difficulty, odd) {
       packs[1] = packs[1].filter(n => n != packNum);
     }
   }
-  if (odd && (difficulty == 4)) {
+  if (odd && badCard) {
     index51 = Math.floor(length*Math.random());
     finalPack.splice(index51, 0, 51);
   }
@@ -58,22 +60,27 @@ function createFullRandomizedCards(randomizedCards, difficulty, odd) {
   return finalPack;
 }
 
-function setCardImg(element, w, h, index, cards, difficulty) {
+function setCardImg(element, index, cards) {
   element.src = "imgs/cards/back.jpg";
-  element.id = "(" + w + "; "+ h + ")";
+  element.id = index;
   element.setAttribute("cardnumber", cards[index]);
   element.onclick = function(event) {
-    revealCard(cards[index], element, difficulty);
+    revealCard(element);
   };
   return element;
 }
 
-function revealCard(cardIndex, element, difficulty) {
-  if ((element.src.includes("imgs/cards/back.jpg")) && selected.length < 2) {
-    element.src = "imgs/cards/" + cardIndex + ".gif";
+function revealCard(element) {
+  if (element.attributes.cardnumber == 51) {
+    finished = true;
+    endgameAlert();
+  }
+  if (element.src.includes("imgs/cards/back.jpg") && (selected.length < 2)) {
+    element.src = "imgs/cards/" + element.attributes.cardnumber.value + ".gif";
     selected.push(element);
+    Player.memorizeCardForAll(element);
     if (selected.length == 2) {
-      movementCounter();
+      Player.getPlayer().increaseCounter();
       if (selected[0].attributes.cardnumber.value == selected[1].attributes.cardnumber.value) {
         selected[0].parentElement.classList.add("borderColorGreen");
         selected[1].parentElement.classList.add("borderColorGreen");
@@ -82,7 +89,13 @@ function revealCard(cardIndex, element, difficulty) {
           selected[1].parentElement.classList.remove("borderColorGreen");
           selected[0].event = "";
           selected[1].event = "";
+          revealedCards.push(selected[0], selected[1]);
+          Player.forgetCardsForAll(selected);
           selected = [];
+          Player.getPlayer().increaseScore();
+          updateStatsTable();
+          Player.getPlayer().move();
+          endgameAlert();
         }, 1000);
       }
       else {
@@ -94,11 +107,34 @@ function revealCard(cardIndex, element, difficulty) {
           selected[0].src = "imgs/cards/back.jpg";
           selected[1].src = "imgs/cards/back.jpg";
           selected = [];
+          Player.nextPlayer();
+          updateStatsTable();
+          Player.getPlayer().move();
+          endgameAlert();
         }, 1000);
-      }
-      if (endgameCheck(difficulty)) {
-        endgameAlert();
       }
     }
   }
+  else {
+    console.log("revealCard failed - selected: " + cardsToString(selected));
+  }
 }
+
+function updateStatsTable() {
+  let div = document.getElementById("movementCounter");
+  div.innerHTML = "";
+  div.append(Player.createStatsTable());
+}
+
+function cardToString(card) {
+  return "" + card.id + "[" + card.attributes.cardnumber.value + "]";
+}
+
+function cardsToString(cards) {
+  let string = "";
+  for (let c = 0; c < cards.length; c++) {
+    string += cardToString(cards[c]) + ", ";
+  }
+  return string;
+}
+

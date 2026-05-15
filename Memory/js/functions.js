@@ -1,3 +1,7 @@
+var gameMode = "";
+var difficulty = 1;
+var badCard = false;
+
 function makeDisplayBlock(element) {
   element.classList.remove("displayNone");
   element.classList.add("displayBlock");
@@ -16,3 +20,35 @@ function toggle(element) {
     makeDisplayNone(element);
   }
 }
+
+function setMode(mode) {
+  gameMode = mode;
+  let modes = ["1p", "2p", "1p1c"];
+  if (finished || endgameCheck()) {
+    for (let m = 0; m < modes.length; m++) {
+      let element = document.getElementById(modes[m]);
+      let theClassList = element.classList;
+      if (theClassList.contains("bgColorGreen")) {
+        theClassList.remove("bgColorGreen");
+      }
+      if (element.attributes.disabled) {
+        element.removeAttribute("disabled");
+      }
+    }
+    document.getElementById(gameMode).classList.add("bgColorGreen");
+    console.log(gameMode);
+  }
+  else {
+    for (let m = 0; m < modes.length; m++) {
+      let element = document.getElementById(modes[m]);
+      let theClassList = element.classList;
+      if (theClassList.contains("bgColorGreen")) {
+        element.setAttribute("disabled", "");
+      }
+    }
+  }
+}
+
+/*function deathCardCheck() {
+  
+}*/

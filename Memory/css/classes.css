@@ -6,8 +6,10 @@
   display: block;
 }
 
+.gameModes,
 .gameOptionTable,
 .gameOptionTable table,
+.gameOptionTable tbody,
 .gameOptionTable tr,
 .gameOptionTable th, 
 .gameOptionTable td {
@@ -15,6 +17,17 @@
   border-collapse: collapse;
   text-align: center;
   background-color: unset;
+  display: block;
+  width: auto;
+}
+
+.playerOption {
+  padding: 2%;
+}
+
+.iconWidth {
+  width: 60px;
+  height: 60px;
 }
 
 input, select, button {
@@ -22,8 +35,20 @@ input, select, button {
   border: 2px solid black;
 }
 
+.floatLeft {
+  float: left;
+}
+
+.floatRight {
+  float: right;
+}
+
 .bgColorRed {
   background-color: firebrick;
+}
+
+.bgColorGreen {
+  background-color: green;
 }
 
 .borderColorRed {
@@ -32,6 +57,14 @@ input, select, button {
 
 .borderColorGreen {
   border-color: green;
+}
+
+.bgColorSlategray {
+  background-color: slategray;
+}
+
+.bgColorDarkGray {
+  background-color: darkgray;
 }
 
 .textAlignCenter {

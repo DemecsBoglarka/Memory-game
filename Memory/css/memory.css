@@ -8,6 +8,8 @@ html {
   height: 100%;
   font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
   -webkit-text-stroke: 1px black;
+  background-repeat: repeat-y;
+  zoom: 85%;
 }
 
 body {
@@ -58,4 +60,10 @@ th {
 td {
   padding: 0%;
   border-radius: 5px;
+  text-wrap: nowrap;
+}
+
+hr {
+  width: 100%;
+  display: inline-block;
 }

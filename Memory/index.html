@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/png" href="imgs/brain.png">    
+    <link rel="icon" type="image/png" href="imgs/brain.png">
     <title>Memory game</title>
     <link rel="stylesheet" href="css/memory.css">
     <link rel="stylesheet" href="css/classes.css">
@@ -13,8 +13,9 @@
     <script src="js/cards.js"></script>
     <script src="js/movements.js"></script>
     <script src="js/functions.js"></script>
+    <script src="js/players.js"></script>
   </head>
-  <body>
+  <body onload="theOnload()">
     <div id="endgameDiv" class="displayNone"></div>
 
     <div id="header">
@@ -28,32 +29,43 @@
         <hr>
         <h2>Game options</h2>
         <hr>
-        <h3>Width:</h3><input type="number" id="width" value="2" min="2" max="17">  <!--(60; 25)   (17; 13)-->
+        <h2 id="gameModes">
+          <div id="playerOptions" class="displayBlock">
+            Gamemodes
+            <br><br>
+            <button id="1p" class="playerOption" onclick="setMode(id)"><img class="iconWidth" src="imgs/icons/singlePlayer.png" alt="Player"></button>
+            <button id="2p" class="playerOption" onclick="setMode(id)"><img class="iconWidth" src="imgs/icons/multiPlayer.svg" alt="Two player"></button>
+            <button id="1p1c" class="playerOption" onclick="setMode(id)"><img class="iconWidth" src="imgs/icons/computer.png" alt="Computer"></button>
+          </div>
+        </h2>
+        <hr>
+        <h3>Width:</h3><input type="number" id="width" value="6" min="2" max="20">  <!--(60; 25)   (17; 13)-->
         <br>
-        <h3>Height:</h3><input type="number" id="height" value="2" min="2" max="13">
+        <h3>Height:</h3><input type="number" id="height" value="5" min="2" max="20">
         <br>
         <hr>
-        <table class="gameOptionTable displayNone">  <!--here-->
-          <tr>
-            <th><h3>Difficulty</h3></th>
-            <th><h3>Bad card</h3></th>
-          </tr>
-          <tr>
-            <td>
-              <select id="difficulty">
-                <option value="1">Easy</option>
-                <option value="2" selected>Medium</option>
-                <option value="3">Hard</option>
-                <option value="4">Extreme</option>
-              </select>
-            </td>
-            <td>
-              <select id="hardcore">
-                <option value="false" selected>Inactive</option>
-                <option value="true">Active</option>
-              </select>
-            </td>
-          </tr>
+        <table class="gameOptionTable">
+          <thead>
+            <tr><h3 class="floatLeft">Difficulty</h3><h3 class="floatRight">Bad card</h3></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="floatLeft">
+                <select id="difficulty">
+                  <option value="1">Easy</option>
+                  <option value="2" selected>Medium</option>
+                  <option value="3">Hard</option>
+                  <option value="4">Extreme</option>
+                </select>
+              </td>
+              <td class="floatRight">
+                <select id="badCard">
+                  <option value="0" selected>Inactive</option>
+                  <option value="1">Active</option>
+                </select>
+              </td>
+            </tr>
+          </tbody>
         </table>
         <hr>
         <button id="play" onclick="getAllValues()"><h3 id="buttonText">Play</h3></button>
@@ -62,7 +74,8 @@
 
       <div id="gameBody" class="displayNone">
         <hr>
-        <h2 id="movementCounter">Your movements: <span id="playerMovement">0</span></h2>
+        <h2 id="movementCounter">
+        </h2>
         <hr>
         <div id="cards"></div>
         <hr>
@@ -70,5 +83,3 @@
     </div>
   </body>
 </html>
-
-<!--DISPLAYNONE CLASS ADDED TO OPTION TABLE ELEMENT, REMOVE IT LATER...-->

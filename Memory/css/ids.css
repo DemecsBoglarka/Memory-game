@@ -8,6 +8,14 @@
   margin: 0% 1% 0% 1%;
 }
 
+#playerOptions {
+  text-align: center;
+  background-color: unset;
+  border: none;
+  margin: auto;
+  display: block;
+}
+
 #divBody {
   display: inline-flex;
   width: -moz-available;
@@ -15,7 +23,7 @@
 }
 
 #gameBody {
-  width: max-content;
+  width: min-content;   /*were max-content*/
 }
 
 #cards {
@@ -33,4 +41,15 @@
   background-color: rgba(128, 128, 128, 0.75);
   border: 2px solid black;
   outline: calc(999999px) solid rgba(0, 0, 0, 0.75);
+}
+
+table#stats {
+  border-spacing: 0px;
+}
+
+#stats td {
+  border: 3px solid black;
+  border-radius: 0%;
+  border-collapse: collapse;
+  text-align: center;
 }

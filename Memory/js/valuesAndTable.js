@@ -1,24 +1,41 @@
+function theOnload() {
+  setMode("1p");
+}
+
 function getAllValues() {
-  let widthInput = document.getElementById("width");
-  let heightInput = document.getElementById("height");
-  let width = Number(widthInput.value);
-  let height = Number(heightInput.value);
+  if (gameMode != "") {
+    allCards = [];
+    revealedCards = [];
+    selected = [];
+    finished = false;
+    let widthInput = document.getElementById("width");
+    let heightInput = document.getElementById("height");
+    let width = Number(widthInput.value);
+    let height = Number(heightInput.value);
 
-  [widthInput, heightInput, width, height] = valueCheck(widthInput, heightInput, width, height);
+    [widthInput, heightInput, width, height] = valueCheck(widthInput, heightInput, width, height);
 
-  let difficulty = Number(document.getElementById("difficulty").value);
+    difficulty = Number(document.getElementById("difficulty").value);
+    badCard = document.getElementById("badCard").value == 1;
+    Player.setUp(gameMode, difficulty);
+    updateStatsTable();
 
-  let cardsDiv = document.getElementById("cards");
-  let gameBody = document.getElementById("gameBody");
-  let cards = [];
+    let cardsDiv = document.getElementById("cards");
+    let gameBody = document.getElementById("gameBody");
+    let cards = [];
 
-  if (width*height % 2 != 0 || width*height >= 98) {
-    console.log(difficulty, 4, difficulty == 4);
-    if (difficulty == 4) {
-      cards = cardRandomizer(width*height, difficulty);
-      remakeTable(gameBody, cardsDiv, width, height, difficulty, cards);
-    }
-    else {
+    let outOfIndexMaxCards = width*height > 98;
+    let noBadCardWithOdd = !badCard && (width*height % 2 != 0);
+    let badCardWithEven = badCard && (width*height % 2 == 0);
+
+    console.log("outOfIndexMaxCards: ", outOfIndexMaxCards);
+    console.log("noBadCardWithOdd: ", noBadCardWithOdd);
+    console.log("badCardWithNoOdd:", badCardWithEven);
+    console.log("Nem elfogadható értékek: ", (outOfIndexMaxCards) || (noBadCardWithOdd) || (badCardWithEven));
+
+    if ((outOfIndexMaxCards) || (badCardWithEven) || (noBadCardWithOdd)) {
+      // !badCard   (width*height % 2 != 0)   (width*height > 98)
+      console.log(badCard);
       widthInput.classList.add("bgColorRed");
       heightInput.classList.add("bgColorRed");
       setTimeout(() => {
@@ -26,19 +43,23 @@ function getAllValues() {
         heightInput.classList.remove("bgColorRed");
       }, 500);
     }
+    else {
+      buttonTextChange();
+      cards = cardRandomizer(width*height);
+      remakeTable(gameBody, cardsDiv, width, height, cards);
+    }
+    //document.getElementById("playerMovement").innerText = 0;
+    console.log(cards);
   }
-  if (width*height % 2 == 0 && width*height < 98) {
-    cards = cardRandomizer(width*height, difficulty);
-    remakeTable(gameBody, cardsDiv, width, height, difficulty, cards);
-  }
-  document.getElementById("playerMovement").innerText = 0;
-  buttonTextChange();
-  console.log(cards);
 }
 
 function buttonTextChange() {
+  let button = document.getElementById("play");
   let h3 = document.getElementById("buttonText");
-  h3.innerText = "New game";
+  h3.innerText = "Give up";
+  button.onclick = function(event) {
+    giveUp();
+  };
 }
 
 function valueCheck(widthInput, heightInput, width, height) {
@@ -64,7 +85,7 @@ function valueCheck(widthInput, heightInput, width, height) {
   return [widthInput, heightInput, Math.round(width), Math.round(height)];
 }
 
-function createTable(cardsDiv, width, height, difficulty, cards) {
+function createTable(cardsDiv, width, height, cards) {
   let table = document.createElement('table');
   table.classList.add("textAlignCenter");
 
@@ -75,7 +96,8 @@ function createTable(cardsDiv, width, height, difficulty, cards) {
       let td = document.createElement('td');
       let img = document.createElement('img');
       img.classList.add("cardWidth");
-      td.append(setCardImg(img, w, h, index, cards, difficulty));
+      td.append(setCardImg(img, index, cards));
+      allCards.push(img);
       tr.append(td);
     }
     table.append(tr);
@@ -83,8 +105,8 @@ function createTable(cardsDiv, width, height, difficulty, cards) {
   cardsDiv.append(table);
 }
 
-function remakeTable(gameBody, cardsDiv, width, height, difficulty, cards) {
+function remakeTable(gameBody, cardsDiv, width, height, cards) {
   cardsDiv.innerHTML = "";
-  createTable(cardsDiv, width, height, difficulty, cards);
+  createTable(cardsDiv, width, height, cards);
   makeDisplayBlock(gameBody);
 }
