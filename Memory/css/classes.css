@@ -43,6 +43,10 @@ input, select, button {
   float: right;
 }
 
+.bgColorYellow {
+  background-color: yellow;
+}
+
 .bgColorRed {
   background-color: firebrick;
 }

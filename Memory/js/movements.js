@@ -1,19 +1,15 @@
 var finished = false;
 
-function endgameCheck(difficulty) {
-  let endgame = false;
+function endgameCheck() {
+  if (Player.badCardRevealed()) {
+    return true;
+  }
   for (let c = 0; c < allCards.length; c++) {
-    if (difficulty != 4) {
-      if (allCards[c].src.includes("imgs/cards/back.jpg")) {
-        return endgame;
-      }
-    }
-    else if (c == allCards.length-1) {
-      return endgame;
+    if (allCards[c].src.includes("imgs/cards/back.jpg") && (allCards[c].attributes.cardnumber.value != 51)) {
+      return false;
     }
   }
-  endgame = true;
-  return endgame;
+  return true;
 }
 
 function endgameAlert() {
@@ -34,7 +30,7 @@ function endgameAlert() {
       endText += " won the game!";
     }
     
-    if (finished) {
+    if (finished && (gameMode == "1p")) {
       gameResult = "loose";
       endText = "Better luck next time!";
     }
@@ -67,7 +63,3 @@ function giveUp() {
   finished = true;
   endgameAlert();
 }
-
-/*function counterCreate() {
-  let elements = document.getElementsByClassName()
-}*/

@@ -6,6 +6,7 @@ class Player {
     this.name = name;
     this.counter = 0;
     this.score = 0;
+    this.badCard = false;
   }
 
   increaseCounter() {
@@ -17,6 +18,12 @@ class Player {
   }
 
   hasBetterResult(player) {
+    if (this.badCard) {
+      return false;
+    }
+    else if (player.badCard) {
+      return true;
+    }
     if (this.score > player.score) {
       return true;
     }
@@ -33,7 +40,11 @@ class Player {
   }
 
   hasSameResult(player) {
-    return ((this.score == player.score) && (this.counter == player.counter));
+    return ((this.score == player.score) && (this.counter == player.counter) && (this.badCard == player.badCard));
+  }
+
+  badCardFound() {
+    this.badCard = true;
   }
 
   memorizeCard(element) { }
@@ -144,7 +155,18 @@ class Player {
     table.id = "stats";
     return table;
   }
+
+  static badCardRevealed() {
+    let revealed = false;
+    for (let p = 0; p < Player.players.length; p++) {
+      revealed = revealed || Player.players[p].badCard;
+    }
+    return revealed;
+  }
 }
+
+
+
 
 class ComputerPlayer extends Player {
   constructor(name, difficulty) {

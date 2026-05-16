@@ -16,6 +16,16 @@ body {
   line-height: normal;
 }
 
+p::first-letter {
+  padding-left: 2%;
+}
+
+p {
+  font-size: 90%;
+  text-align: justify;
+  margin: 0%;
+}
+
 h1 {
   font-size: 300%;
   text-align: center;
@@ -46,6 +56,10 @@ button {
   margin-left: 0%;
   padding-left: 10%;
   padding-right: 10%;
+}
+
+button:hover {
+  cursor: pointer;
 }
 
 table {

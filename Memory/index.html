@@ -16,6 +16,14 @@
     <script src="js/players.js"></script>
   </head>
   <body onload="theOnload()">
+    <button id="infoButton" onclick="toggle('info')">i</button>
+    <div id="info" class="displayNone">
+      <hr>
+      <p>You can create a table with the width and height settings, if their result isn't greater than 98.<img id="badCardImg" src="imgs/cards/51.gif" alt="The bad card is a spinning skull in a blank background."></p>
+      <p>If you create an odd number of tiles, there will also be a bad card in the game, and if the player turns it over, the player will automatically lose.</p>
+      <hr>
+    </div>
+
     <div id="endgameDiv" class="displayNone"></div>
 
     <div id="header">
@@ -39,9 +47,9 @@
           </div>
         </h2>
         <hr>
-        <h3>Width:</h3><input type="number" id="width" value="6" min="2" max="20">  <!--(60; 25)   (17; 13)-->
+        <h3>Width:</h3><input type="number" id="width" value="6" min="2" max="20" onchange="valueChange()">  <!--(60; 25)   (17; 13)-->
         <br>
-        <h3>Height:</h3><input type="number" id="height" value="5" min="2" max="20">
+        <h3>Height:</h3><input type="number" id="height" value="5" min="2" max="20" onchange="valueChange()">
         <br>
         <hr>
         <table class="gameOptionTable">
@@ -59,7 +67,7 @@
                 </select>
               </td>
               <td class="floatRight">
-                <select id="badCard">
+                <select id="badCard" disabled>
                   <option value="0" selected>Inactive</option>
                   <option value="1">Active</option>
                 </select>

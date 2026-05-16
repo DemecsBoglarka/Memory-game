@@ -71,11 +71,8 @@ function setCardImg(element, index, cards) {
 }
 
 function revealCard(element) {
-  if (element.attributes.cardnumber == 51) {
-    finished = true;
-    endgameAlert();
-  }
-  if (element.src.includes("imgs/cards/back.jpg") && (selected.length < 2)) {
+  if (element.src.includes("imgs/cards/back.jpg") && (selected.length < 2) && !finished) {
+    badCardCheck(element);
     element.src = "imgs/cards/" + element.attributes.cardnumber.value + ".gif";
     selected.push(element);
     Player.memorizeCardForAll(element);
@@ -104,8 +101,10 @@ function revealCard(element) {
         setTimeout(() => {
           selected[0].parentElement.classList.remove("borderColorRed");
           selected[1].parentElement.classList.remove("borderColorRed");
-          selected[0].src = "imgs/cards/back.jpg";
-          selected[1].src = "imgs/cards/back.jpg";
+          if (!finished) {
+            selected[0].src = "imgs/cards/back.jpg";
+            selected[1].src = "imgs/cards/back.jpg";
+          }
           selected = [];
           Player.nextPlayer();
           updateStatsTable();
@@ -114,9 +113,9 @@ function revealCard(element) {
         }, 1000);
       }
     }
-  }
-  else {
-    console.log("revealCard failed - selected: " + cardsToString(selected));
+    else {
+      endgameAlert();
+    }
   }
 }
 

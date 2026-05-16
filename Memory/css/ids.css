@@ -1,3 +1,37 @@
+#infoButton {
+  border-radius: 50%;
+  background-color: darkblue;
+  color: aliceblue;
+  -webkit-text-stroke: 0px;
+  position: fixed;
+  padding: 0%;
+  width: 75px;
+  height: 75px;
+  font-size: 300%;
+  margin: 3% 0% 0% 3%;
+  z-index: 201;
+}
+
+#info {
+  position: fixed;
+  margin: 0%;
+  width: 75%;
+  margin: 5% 0% 0% 5%;
+  font-size: 300%;
+  color: white;
+  background-color: gray;
+  border: 2px solid black;
+  outline: calc(999999px) solid rgba(0, 0, 0, 0.75);
+  z-index: 200;
+}
+
+#badCardImg {
+  float: right;
+  display: inline;
+  width: 20%;
+  margin: 2% 0% 0% 2%;
+}
+
 #divBody {
   vertical-align: middle;
 }

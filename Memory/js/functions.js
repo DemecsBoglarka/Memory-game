@@ -12,7 +12,8 @@ function makeDisplayNone(element) {
   element.classList.add("displayNone");
 }
 
-function toggle(element) {
+function toggle(id) {
+  let element = document.getElementById(id);
   if (element.classList.contains("displayNone")) {
     makeDisplayBlock(element);
   }
@@ -49,6 +50,10 @@ function setMode(mode) {
   }
 }
 
-/*function deathCardCheck() {
-  
-}*/
+function badCardCheck(element) {
+  if (element.attributes.cardnumber.value == 51) {
+    finished = true;
+    Player.getPlayer().badCardFound();
+//    endgameAlert();
+  }
+}

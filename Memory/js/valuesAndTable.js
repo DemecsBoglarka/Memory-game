@@ -1,5 +1,24 @@
 function theOnload() {
   setMode("1p");
+  valueChange();
+}
+
+function valueChange() {
+  let widthValue = Number(document.getElementById("width").value);
+  let heightValue = Number(document.getElementById("height").value);
+  let badCardSelect = document.getElementById("badCard");
+  if (widthValue*heightValue % 2 == 0) {
+    badCardSelect.value = 0;
+    if (badCardSelect.classList.contains("bgColorYellow")) {
+      badCardSelect.classList.remove("bgColorYellow");
+    }
+  }
+  else {
+    badCardSelect.value = 1;
+    if (!badCardSelect.classList.contains("bgColorYellow")) {
+      badCardSelect.classList.add("bgColorYellow");
+    }
+  }
 }
 
 function getAllValues() {
